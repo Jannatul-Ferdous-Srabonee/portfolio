@@ -64,12 +64,32 @@ const themeLabel = document.querySelector('.theme-label');
 const html = document.documentElement;
 
 // Check saved preference or system preference
-function initTheme() {
-  const saved = localStorage.getItem('theme');
-  const isDark = saved === 'dark' || 
-    (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+// function initTheme() {
+//   const saved = localStorage.getItem('theme');
+//   const isDark = saved === 'dark' || 
+//     (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
   
-  setTheme(isDark ? 'dark' : 'light');
+//   setTheme(isDark ? 'dark' : 'light');
+// }
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  // Light by default; only go dark if the visitor explicitly chose it before
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+}
+
+function applyTheme(theme) {
+  const themeIcon = document.querySelector('.theme-icon');
+  if (theme === 'dark') {
+    html.setAttribute('data-theme', 'dark');
+    themeToggle.setAttribute('aria-label', 'Light Mode');
+    themeIcon.src = 'assets/light_mode_icon.svg';
+  } else {
+    html.removeAttribute('data-theme');
+    themeToggle.setAttribute('aria-label', 'Dark Mode');
+    themeIcon.src = 'assets/dark_mode_icon.svg';
+  }
 }
 
 function setTheme(theme) {
