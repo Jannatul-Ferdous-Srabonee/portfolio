@@ -59,7 +59,7 @@ document.querySelectorAll('nav a[href^="#"]').forEach(link => {
 });
 
 // Theme toggle functionality
-const themeToggle = document.getElementById('theme-toggle');
+// const themeToggle = document.getElementById('theme-toggle');
 const themeLabel = document.querySelector('.theme-label');
 const html = document.documentElement;
 
@@ -79,42 +79,42 @@ function initTheme() {
   applyTheme(saved === 'dark' ? 'dark' : 'light');
 }
 
-function applyTheme(theme) {
-  const themeIcon = document.querySelector('.theme-icon');
-  if (theme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-    themeToggle.setAttribute('aria-label', 'Light Mode');
-    themeIcon.src = 'assets/light_mode_icon.svg';
-  } else {
-    html.removeAttribute('data-theme');
-    themeToggle.setAttribute('aria-label', 'Dark Mode');
-    themeIcon.src = 'assets/dark_mode_icon.svg';
-  }
-}
+// function applyTheme(theme) {
+//   const themeIcon = document.querySelector('.theme-icon');
+//   if (theme === 'dark') {
+//     html.setAttribute('data-theme', 'dark');
+//     themeToggle.setAttribute('aria-label', 'Light Mode');
+//     themeIcon.src = 'assets/light_mode_icon.svg';
+//   } else {
+//     html.removeAttribute('data-theme');
+//     themeToggle.setAttribute('aria-label', 'Dark Mode');
+//     themeIcon.src = 'assets/dark_mode_icon.svg';
+//   }
+// }
 
-function setTheme(theme) {
-  const themeIcon = document.querySelector('.theme-icon');
-  if (theme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-    themeToggle.setAttribute('aria-label', 'Light Mode');
-    // themeLabel.textContent = 'Light';
-    themeIcon.src = 'assets/light_mode_icon.svg';  // Light mode icon
-  } else {
-    html.removeAttribute('data-theme');
-    themeToggle.setAttribute('aria-label', 'Dark Mode');
-    // themeLabel.textContent = 'Dark';
-    themeIcon.src = 'assets/dark_mode_icon.svg';  // Dark mode icon
-  }
-  localStorage.setItem('theme', theme);
-}
+// function setTheme(theme) {
+//   const themeIcon = document.querySelector('.theme-icon');
+//   if (theme === 'dark') {
+//     html.setAttribute('data-theme', 'dark');
+//     themeToggle.setAttribute('aria-label', 'Light Mode');
+//     // themeLabel.textContent = 'Light';
+//     themeIcon.src = 'assets/light_mode_icon.svg';  // Light mode icon
+//   } else {
+//     html.removeAttribute('data-theme');
+//     themeToggle.setAttribute('aria-label', 'Dark Mode');
+//     // themeLabel.textContent = 'Dark';
+//     themeIcon.src = 'assets/dark_mode_icon.svg';  // Dark mode icon
+//   }
+//   localStorage.setItem('theme', theme);
+// }
 
-themeToggle.addEventListener('click', () => {
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  setTheme(isDark ? 'light' : 'dark');
-});
+// themeToggle.addEventListener('click', () => {
+//   const isDark = html.getAttribute('data-theme') === 'dark';
+//   setTheme(isDark ? 'light' : 'dark');
+// });
 
 // Initialize on page load
-initTheme();
+// initTheme();
 
 // =========================================================
 // NAME PRONUNCIATION
