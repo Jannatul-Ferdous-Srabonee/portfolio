@@ -1,0 +1,12 @@
+:root {
+  --color-paper: #eeeadd;
+  --color-paper-raised: #d4caaa;
+  --color-ink: #17191c;
+  --color-ink-soft: #3c4048;
+  --color-line: #b29f66;
+  --color-accent: #9eb069;      /* signal blue — used for focus + keyboard mode */
+  --color-accent-soft: #c9d3ab;
+  --color-accent-ink: #b07a69;  
+  --color-amber: #d3b5ab;       /* secondary accent for tags/eyebrows (contrast-safe on paper) */
+  --color-amber-bg: #ede2de;
+}

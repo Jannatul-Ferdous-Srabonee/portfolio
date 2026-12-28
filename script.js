@@ -1,3 +1,12 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = header.offsetHeight + 16 + 'px';
+  }).observe(header);
+});
+
 // Scroll spy - update active link based on which section is in view
 function updateActiveLink() {
     const sections = document.querySelectorAll('section');
@@ -24,39 +33,10 @@ function updateActiveLink() {
     }
 }
 
-// Keyboard navigation support
-document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-    link.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        }
-    }
-    });
-});
-
 // Update active link on scroll and on page load
 window.addEventListener('scroll', updateActiveLink);
 window.addEventListener('load', updateActiveLink);
 updateActiveLink();
-
-// Focus management - move focus to main content when section is scrolled to
-document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-    link.addEventListener('click', () => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) {
-        setTimeout(() => {
-        const heading = target.querySelector('h1, h2');
-        if (heading) {
-            heading.focus();
-            heading.scrollIntoView({ behavior: 'smooth' });
-        }
-        }, 100);
-    }
-    });
-});
 
 // Theme toggle functionality
 // const themeToggle = document.getElementById('theme-toggle');
@@ -265,7 +245,7 @@ function initTheme() {
 
     // hiding under review and in progress papers
     if (status) {
-      status.textContent = `Showing published works only. Acceptance rates are provided when available.`;
+      status.textContent = `Acceptance rates are provided when available.`;
       // const total = cards.length;
       // if (visibleCount === total) {
       //   status.textContent = `Showing all ${total} publications. Acceptance rates are provided when available.`;
