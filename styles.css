@@ -619,7 +619,7 @@ footer p {
     }
 
     .hero__headshot {
-      width: min(16rem, 75%);
+      width: min(14rem, 75%);
       margin: var(--space-3) auto 0;
     }
 
@@ -1702,6 +1702,15 @@ button.filter-chip--topic[aria-pressed="true"] {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .initials-container {
+      display: none; /* also removes the divider line after the initials */
+    }
+    
+  .hero__headshot {
+      width: min(20rem, 90%);
+      margin: var(--space-3) auto 0;
+    }
+
   .project-card {
     grid-template-columns: 1fr;
     gap: var(--spacing-md);
