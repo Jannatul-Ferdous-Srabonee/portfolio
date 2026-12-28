@@ -581,18 +581,15 @@ a.card-link:focus-visible {
 }
 
 footer {
-    background: var(--color-paper-raised);
-    border-top: 0.5px solid var(--color-ink); /*#d3d1c7;*/
-    margin-top: var(--space-5);
-    padding-top: var(--space-3);
-    text-align: center;
-    color: var(--color-ink);
-    font-size: 0.875rem;
+  background: var(--color-paper-raised);
+  text-align: center;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  padding: 1rem;
 }
 
 footer p {
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto; /* no vertical margin, and centers the paragraph */
 }
 
 /* @media (max-width: 768px) { */
@@ -1176,7 +1173,7 @@ footer p {
 /* ---------------------------------------------------------------------------------- */
 .news-section {
   margin-top: clamp(-3.5rem, -6.5vw, -4.5rem);
-  padding: 4rem 0;
+  padding: 5rem 0;
   flex: 1;
   display: flex;
   flex-direction: column;
